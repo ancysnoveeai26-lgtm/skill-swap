@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Skill Swap</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5fa;
+            color: #333;
+        }
+
+        header {
+            background: #263b80;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            color: #263b80;
+            margin-top: 0;
+        }
+
+        .profile-item {
+            padding: 16px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+
+        .profile-item strong {
+            display: block;
+            color: #555;
+            margin-bottom: 7px;
+        }
+
+        .profile-item span {
+            font-size: 16px;
+        }
+
+        .credits {
+            background: #eef1ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .credits h2 {
+            color: #263b80;
+            margin: 0 0 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            background: #263b80;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Skill Swap</h2>
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="profile-card">
+
+        <h1>My Profile</h1>
+        <p>Your registered student information.</p>
+
+        <div class="profile-item">
+            <strong>Student ID</strong>
+            <span th:text="${student.student_id}"></span>
+        </div>
+
+        <div class="profile-item">
+            <strong>Full Name</strong>
+            <span th:text="${student.name}"></span>
+        </div>
+
+        <div class="profile-item">
+            <strong>Email Address</strong>
+            <span th:text="${student.email}"></span>
+        </div>
+
+        <div class="profile-item">
+            <strong>College</strong>
+            <span th:text="${student.college_name}"></span>
+        </div>
+
+        <div class="profile-item">
+            <strong>City</strong>
+            <span th:text="${student.city}"></span>
+        </div>
+
+        <div class="profile-item">
+            <strong>Department</strong>
+            <span th:text="${student.department}"></span>
+        </div>
+
+        <div class="profile-item">
+            <strong>Study Year</strong>
+            <span th:text="${student.study_year}"></span>
+        </div>
+
+        <div class="profile-item">
+            <strong>About Me</strong>
+            <span th:text="${student.bio != null ? student.bio : 'No bio added yet.'}"></span>
+        </div>
+
+        <div class="credits">
+            <h2>
+                <span th:text="${student.credits}"></span> Credits
+            </h2>
+            <p>Your current Skill Swap credit balance.</p>
+        </div>
+
+        <a href="/dashboard" class="back-link">Back to Dashboard</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

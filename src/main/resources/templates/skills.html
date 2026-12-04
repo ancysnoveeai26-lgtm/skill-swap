@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Skills | Skill Swap</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5fa;
+            color: #333;
+        }
+
+        header {
+            background: #263b80;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        h1, h2 {
+            color: #263b80;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #263b80;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #192b65;
+        }
+
+        .message {
+            padding: 12px;
+            background: #e8f5e9;
+            color: #267238;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .skill-item {
+            padding: 17px;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .skill-item h3 {
+            margin: 0 0 8px;
+            color: #263b80;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eef1ff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin: 4px 5px 0 0;
+            font-size: 13px;
+        }
+
+        .empty {
+            color: #777;
+            padding: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Skill Swap</h2>
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/profile">My Profile</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>My Skills</h1>
+    <p>Add the skills you can teach and the skills you want to learn.</p>
+
+    <div class="card">
+
+        <h2>Add a Skill</h2>
+
+        <div th:if="${status == 'success'}" class="message">
+            Skill added successfully!
+        </div>
+
+        <div th:if="${status == 'duplicate'}" class="message error">
+            You have already added this skill with the selected type.
+        </div>
+
+        <div th:if="${status == 'invalid'}" class="message error">
+            Please enter valid skill details.
+        </div>
+
+        <form action="/skills/add" method="POST">
+
+            <label>Skill Name</label>
+            <input type="text" name="skillName"
+                   placeholder="Example: Java, Python, Graphic Design"
+                   maxlength="100" required>
+
+            <label>Category</label>
+            <input type="text" name="category"
+                   placeholder="Example: Programming, Design"
+                   maxlength="100">
+
+            <label>Description</label>
+            <textarea name="description" rows="3"
+                      maxlength="500"
+                      placeholder="Briefly describe this skill"></textarea>
+
+            <label>Skill Type</label>
+            <select name="skillType" required>
+                <option value="TEACH">I can teach this</option>
+                <option value="LEARN">I want to learn this</option>
+            </select>
+
+            <label>Proficiency Level</label>
+            <select name="proficiency" required>
+                <option value="BEGINNER">Beginner</option>
+                <option value="INTERMEDIATE">Intermediate</option>
+                <option value="ADVANCED">Advanced</option>
+            </select>
+
+            <button type="submit">Add Skill</button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>My Added Skills</h2>
+
+        <p class="empty" th:if="${#lists.isEmpty(skills)}">
+            You haven't added any skills yet.
+        </p>
+
+        <div th:each="skill : ${skills}" class="skill-item">
+
+            <h3 th:text="${skill.skill_name}"></h3>
+
+            <span class="tag"
+                  th:text="${skill.skill_type == 'TEACH' ? 'Can Teach' : 'Want to Learn'}">
+            </span>
+
+            <span class="tag"
+                  th:text="${skill.proficiency}">
+            </span>
+
+            <span class="tag"
+                  th:if="${skill.category != null}"
+                  th:text="${skill.category}">
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

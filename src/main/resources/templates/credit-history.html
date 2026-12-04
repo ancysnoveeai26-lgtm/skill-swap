@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Credit History | Skill Swap</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5fa;
+            color: #333;
+        }
+
+        header {
+            background: #263b80;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            background: #4059a5;
+        }
+
+        nav .logout {
+            background: #4059a5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: #263b80;
+            margin: 0 0 8px;
+            font-size: 29px;
+        }
+
+        .page-heading p {
+            color: #777;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .balance-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .welcome {
+            color: #666;
+            margin: 0;
+        }
+
+        .balance {
+            margin-top: 22px;
+            padding: 25px;
+            border-radius: 12px;
+            background: #eef1ff;
+            border-left: 5px solid #4059a5;
+        }
+
+        .balance-label {
+            color: #666;
+            font-size: 14px;
+            margin: 0 0 10px;
+        }
+
+        .balance h2 {
+            color: #263b80;
+            margin: 0;
+            font-size: 36px;
+        }
+
+        .balance-note {
+            color: #777;
+            font-size: 13px;
+            margin: 9px 0 0;
+        }
+
+        .history-card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .history-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .history-heading h2 {
+            color: #263b80;
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .transaction-count {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .transaction {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 5px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .transaction:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-details {
+            min-width: 0;
+        }
+
+        .transaction h3 {
+            margin: 0 0 8px;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .transaction p {
+            margin: 5px 0;
+            color: #777;
+            font-size: 13px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .transaction-amount {
+            flex-shrink: 0;
+            text-align: right;
+        }
+
+        .amount {
+            display: inline-block;
+            padding: 9px 13px;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .earned {
+            color: #16834a;
+            background: #e8f7ee;
+        }
+
+        .spent {
+            color: #d34b4b;
+            background: #fff0f0;
+        }
+
+        .adjustment {
+            color: #4059a5;
+            background: #eef1ff;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 15px;
+            color: #777;
+        }
+
+        .empty h3 {
+            color: #263b80;
+            margin-bottom: 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #263b80;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 16px 5%;
+            }
+
+            nav {
+                gap: 5px;
+            }
+
+            nav a {
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 14px;
+            }
+
+            .balance-card,
+            .history-card {
+                padding: 20px;
+            }
+
+            .page-heading h1 {
+                font-size: 24px;
+            }
+
+            .balance h2 {
+                font-size: 30px;
+            }
+
+            .transaction {
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .transaction-amount {
+                max-width: 125px;
+            }
+
+            .amount {
+                font-size: 12px;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Skill Swap</h2>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/sessions">Sessions</a>
+        <a href="/credits">Credits</a>
+        <a href="/logout" class="logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h1>My Credit Wallet</h1>
+        <p>Track your available credits and review your learning exchange transactions.</p>
+    </div>
+
+    <div class="balance-card">
+
+        <p class="welcome">
+            Welcome,
+            <strong th:text="${studentName}">Student</strong>!
+        </p>
+
+        <div class="balance">
+            <p class="balance-label">AVAILABLE CREDIT BALANCE</p>
+
+            <h2>
+                <span th:text="${currentCredits}">20</span> Credits
+            </h2>
+
+            <p class="balance-note">
+                Credits are used to exchange knowledge with other students.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="history-card">
+
+        <div class="history-heading">
+            <h2>Transaction History</h2>
+            <span class="transaction-count">Your credit activity</span>
+        </div>
+
+        <div th:if="${#lists.isEmpty(transactions)}" class="empty">
+            <h3>No transactions yet</h3>
+            <p>Your credit transactions will appear here when you exchange skills.</p>
+        </div>
+
+        <div th:each="transaction : ${transactions}"
+             class="transaction">
+
+            <div class="transaction-details">
+
+                <h3 th:text="${transaction.transaction_type}">
+                    EARNED
+                </h3>
+
+                <p th:text="${transaction.description}">
+                    Transaction description
+                </p>
+
+                <p>
+                    Date:
+                    <span th:text="${#dates.format(transaction.transaction_date, 'dd MMM yyyy, hh:mm a')}">
+                        Date
+                    </span>
+                </p>
+
+                <p th:if="${transaction.request_id != null}">
+                    Request ID:
+                    <span th:text="${transaction.request_id}">1</span>
+                </p>
+
+            </div>
+
+            <div class="transaction-amount">
+
+                <span th:if="${transaction.transaction_type == 'EARNED'
+                              or transaction.transaction_type == 'BONUS'}"
+                      class="amount earned"
+                      th:text="'+' + ${transaction.credits} + ' Credits'">
+                    +10 Credits
+                </span>
+
+                <span th:if="${transaction.transaction_type == 'SPENT'}"
+                      class="amount spent"
+                      th:text="'-' + ${transaction.credits} + ' Credits'">
+                    -10 Credits
+                </span>
+
+                <span th:if="${transaction.transaction_type == 'ADJUSTMENT'}"
+                      class="amount adjustment"
+                      th:text="${transaction.credits} + ' Credits'">
+                    10 Credits
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <a href="/dashboard" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

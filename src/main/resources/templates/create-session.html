@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Schedule Learning Session | Skill Swap</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5fa;
+            color: #333;
+        }
+
+        header {
+            background: #263b80;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: #263b80;
+        }
+
+        .request-info {
+            background: #eef1ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 18px;
+            margin-bottom: 7px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 13px;
+            background: #263b80;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d2e68;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #263b80;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Skill Swap</h2>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/requests">Requests</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>Schedule Learning Session</h1>
+
+    <div class="request-info">
+        <strong>Request ID:</strong>
+        <span th:text="${request.request_id}">3</span>
+        <br>
+
+        <strong>Learner:</strong>
+        <span th:text="${request.learner_name}">Learner</span>
+        <br>
+
+        <strong>Skill:</strong>
+        <span th:text="${request.skill_name}">Python</span>
+        <br>
+
+        <strong>Agreed Credits:</strong>
+        <span th:text="${request.agreed_credits}">10</span>
+    </div>
+
+    <form th:action="@{/session/save}" method="post">
+
+        <input type="hidden"
+               name="requestId"
+               th:value="${request.request_id}">
+
+        <label for="sessionDate">Session Date and Time</label>
+        <input type="datetime-local"
+               id="sessionDate"
+               name="sessionDate"
+               required>
+
+        <label for="duration">Duration (minutes)</label>
+        <input type="number"
+               id="duration"
+               name="duration"
+               min="1"
+               max="600"
+               placeholder="Example: 60"
+               required>
+
+        <label for="learningMode">Learning Mode</label>
+        <select id="learningMode"
+                name="learningMode"
+                required>
+
+            <option value="">Select learning mode</option>
+            <option value="ONLINE">Online</option>
+            <option value="OFFLINE">Offline</option>
+            <option value="HYBRID">Hybrid</option>
+
+        </select>
+
+        <label for="meetingLink">
+            Meeting Link (for online sessions)
+        </label>
+        <input type="url"
+               id="meetingLink"
+               name="meetingLink"
+               placeholder="https://meet.google.com/...">
+
+        <label for="sessionLocation">
+            Session Location (for offline sessions)
+        </label>
+        <input type="text"
+               id="sessionLocation"
+               name="sessionLocation"
+               maxlength="500"
+               placeholder="Enter classroom or meeting location">
+
+        <button type="submit">
+            Schedule Session
+        </button>
+
+    </form>
+
+    <a href="/requests" class="back-link">
+        ← Back to Requests
+    </a>
+
+</div>
+
+</body>
+</html>

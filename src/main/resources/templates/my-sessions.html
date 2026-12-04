@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Sessions | Skill Swap</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5fa;
+            color: #333;
+        }
+
+        header {
+            background: #263b80;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #263b80;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .session-card {
+            background: white;
+            padding: 27px;
+            border-radius: 12px;
+            margin-bottom: 23px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            border: 1px solid #edf0f7;
+        }
+
+        .session-card h3 {
+            color: #263b80;
+            font-size: 21px;
+            margin: 0 0 20px;
+        }
+
+        .session-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 13px;
+        }
+
+        .detail-item {
+            background: #f8f9fd;
+            padding: 13px;
+            border-radius: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-item strong {
+            display: block;
+            color: #555;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .detail-item span,
+        .detail-item a {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .detail-item a {
+            color: #263b80;
+            overflow-wrap: anywhere;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eef1ff;
+            color: #263b80 !important;
+            padding: 6px 11px;
+            border-radius: 5px;
+            font-size: 13px !important;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            font-weight: bold;
+            font-size: 13px !important;
+            padding: 6px 11px;
+            border-radius: 5px;
+            background: #fff3cd;
+            color: #856404 !important;
+        }
+
+        .status.completed {
+            background: #e5f6eb;
+            color: #176b36 !important;
+        }
+
+        .status.cancelled {
+            background: #fde8e8;
+            color: #b42318 !important;
+        }
+
+        .action-btn {
+            background: #263b80;
+            color: white;
+            padding: 11px 21px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 18px;
+            transition: 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #192b65;
+        }
+
+        .feedback-box {
+            background: #f7f8ff;
+            border: 1px solid #e1e5f5;
+            padding: 22px;
+            border-radius: 10px;
+            margin-top: 23px;
+        }
+
+        .feedback-box h4 {
+            color: #263b80;
+            margin-top: 0;
+            font-size: 17px;
+        }
+
+        .feedback-box p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .feedback-box label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 7px;
+            font-size: 14px;
+        }
+
+        .feedback-box select,
+        .feedback-box textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd2e0;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .feedback-box select:focus,
+        .feedback-box textarea:focus {
+            border-color: #4059a5;
+            box-shadow: 0 0 0 2px rgba(64,89,165,0.1);
+        }
+
+        .feedback-box textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .success-message {
+            background: #e7f7ed;
+            color: #176b36;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 17px;
+            border-left: 4px solid #28a745;
+        }
+
+        .error-message {
+            background: #fdeaea;
+            color: #b42318;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 17px;
+            border-left: 4px solid #dc3545;
+        }
+
+        .submitted {
+            color: #218838;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .empty {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 12px;
+            text-align: center;
+            color: #777;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .empty h3 {
+            color: #263b80;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #263b80;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 16px 5%;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .session-card {
+                padding: 20px;
+            }
+
+            nav {
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Skill Swap</h2>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/discover">Discover Students</a>
+        <a href="/requests">Requests</a>
+        <a href="/credits">My Credits</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>My Learning Sessions</h1>
+
+    <p class="intro">
+        Welcome, <span th:text="${studentName}">Student</span>!
+        Manage your scheduled sessions, track completed exchanges
+        and share your learning experience.
+    </p>
+
+    <div th:if="${param.completed}" class="success-message">
+        ✓ Session completed and credits transferred successfully!
+    </div>
+
+    <div th:if="${param.feedbackSubmitted}" class="success-message">
+        ✓ Thank you! Your feedback has been submitted successfully.
+    </div>
+
+    <div th:if="${param.feedbackError}" class="error-message">
+        <span th:if="${param.feedbackError[0] == 'rating'}">
+            Please select a valid rating between 1 and 5.
+        </span>
+
+        <span th:if="${param.feedbackError[0] == 'comments'}">
+            Your feedback comment must be 1000 characters or fewer.
+        </span>
+
+        <span th:if="${param.feedbackError[0] == 'invalid'}">
+            Feedback can only be submitted for your completed sessions.
+        </span>
+
+        <span th:if="${param.feedbackError[0] == 'duplicate'}">
+            You have already submitted feedback for this session.
+        </span>
+
+        <span th:if="${param.feedbackError[0] == 'failed'}">
+            Feedback could not be submitted. Please try again.
+        </span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(sessions)}" class="empty">
+        <h3>No sessions scheduled yet.</h3>
+        <p>Your accepted and scheduled learning sessions will appear here.</p>
+        <a href="/discover" class="back-link">Discover Students →</a>
+    </div>
+
+    <div th:each="item : ${sessions}" class="session-card">
+
+        <h3 th:text="${item.skill_name}">Python</h3>
+
+        <div class="session-details">
+
+            <div class="detail-item">
+                <strong>Your Role</strong>
+                <span th:if="${item.learner_id == studentId}">Learner</span>
+                <span th:if="${item.teacher_id == studentId}">Teacher</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Other Participant</strong>
+                <span th:if="${item.learner_id == studentId}"
+                      th:text="${item.teacher_name}">Teacher</span>
+                <span th:if="${item.teacher_id == studentId}"
+                      th:text="${item.learner_name}">Learner</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Date and Time</strong>
+                <span th:text="${item.session_date}">Date</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Duration</strong>
+                <span th:text="${item.duration_minutes}">60</span> minutes
+            </div>
+
+            <div class="detail-item">
+                <strong>Learning Mode</strong>
+                <span class="tag" th:text="${item.learning_mode}">OFFLINE</span>
+            </div>
+
+            <div class="detail-item"
+                 th:if="${item.learning_mode == 'ONLINE' or item.learning_mode == 'HYBRID'}">
+
+                <strong>Meeting Link</strong>
+
+                <a th:if="${item.meeting_link != null and !#strings.isEmpty(item.meeting_link)}"
+                   th:href="${item.meeting_link}"
+                   th:text="${item.meeting_link}"
+                   target="_blank"
+                   rel="noopener noreferrer"></a>
+
+                <span th:if="${item.meeting_link == null or #strings.isEmpty(item.meeting_link)}">
+                    Not provided
+                </span>
+            </div>
+
+            <div class="detail-item"
+                 th:if="${item.learning_mode == 'OFFLINE' or item.learning_mode == 'HYBRID'}">
+
+                <strong>Location</strong>
+
+                <span th:text="${item.session_location != null ? item.session_location : 'Not provided'}">
+                    Location
+                </span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Session Status</strong>
+
+                <span class="status"
+                      th:classappend="${item.session_status == 'COMPLETED'} ? ' completed' :
+                                      (${item.session_status == 'CANCELLED'} ? ' cancelled' : '')"
+                      th:text="${item.session_status}">
+                    SCHEDULED
+                </span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Request ID</strong>
+                <span th:text="${item.request_id}">3</span>
+            </div>
+
+        </div>
+
+        <!-- Complete scheduled sessions -->
+        <div th:if="${item.session_status == 'SCHEDULED'}">
+
+            <form th:action="@{/session/complete}" method="post">
+
+                <input type="hidden"
+                       name="sessionId"
+                       th:value="${item.session_id}">
+
+                <button type="submit" class="action-btn">
+                    Complete Session
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Feedback for completed sessions -->
+        <div th:if="${item.session_status == 'COMPLETED'}">
+
+            <div th:if="${item.feedback_submitted == 0}" class="feedback-box">
+
+                <h4>Share Your Feedback</h4>
+
+                <p>
+                    How was your learning experience?
+                    Your feedback helps other students.
+                </p>
+
+                <form th:action="@{/feedback/submit}" method="post">
+
+                    <input type="hidden"
+                           name="sessionId"
+                           th:value="${item.session_id}">
+
+                    <label>Rate Your Experience</label>
+
+                    <select name="rating" required>
+                        <option value="">Select a rating</option>
+                        <option value="5">★★★★★ - Excellent</option>
+                        <option value="4">★★★★ - Very Good</option>
+                        <option value="3">★★★ - Good</option>
+                        <option value="2">★★ - Fair</option>
+                        <option value="1">★ - Poor</option>
+                    </select>
+
+                    <label>Comments</label>
+
+                    <textarea name="comments"
+                              maxlength="1000"
+                              placeholder="Write about your learning experience..."></textarea>
+
+                    <button type="submit" class="action-btn">
+                        Submit Feedback
+                    </button>
+
+                </form>
+
+            </div>
+
+            <p th:if="${item.feedback_submitted == 1}" class="submitted">
+                ✓ Feedback Submitted
+            </p>
+
+        </div>
+
+    </div>
+
+    <a href="/dashboard" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<footer>
+    Skill Swap — Share Knowledge. Learn Together.
+</footer>
+
+</body>
+</html>

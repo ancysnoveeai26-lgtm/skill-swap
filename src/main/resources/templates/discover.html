@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Discover Students | Skill Swap</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5fa;
+            color: #333;
+        }
+
+        header {
+            background: #263b80;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            color: #263b80;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            line-height: 1.6;
+            color: #666;
+            max-width: 750px;
+        }
+
+        .success {
+            background: #e5f6eb;
+            color: #176b36;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            border-left: 4px solid #2d9b55;
+        }
+
+        .teacher-card {
+            background: white;
+            padding: 26px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            border: 1px solid #edf0f7;
+        }
+
+        .teacher-card h3 {
+            color: #263b80;
+            font-size: 21px;
+            margin: 0 0 18px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+        }
+
+        .detail-item {
+            background: #f8f9fd;
+            padding: 12px;
+            border-radius: 7px;
+        }
+
+        .detail-item strong {
+            display: block;
+            color: #555;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .detail-item span {
+            color: #333;
+            font-size: 14px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eef1ff;
+            color: #263b80 !important;
+            padding: 6px 11px;
+            border-radius: 5px;
+            font-size: 13px !important;
+            font-weight: bold;
+        }
+
+        .request-form {
+            margin-top: 24px;
+            padding-top: 22px;
+            border-top: 1px solid #e5e8f0;
+        }
+
+        .request-form h4 {
+            color: #263b80;
+            margin: 0 0 16px;
+            font-size: 17px;
+        }
+
+        .request-form label {
+            display: block;
+            margin: 14px 0 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .request-form textarea,
+        .request-form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd2e0;
+            border-radius: 7px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            outline: none;
+        }
+
+        .request-form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .request-form textarea:focus,
+        .request-form input:focus {
+            border-color: #4059a5;
+            box-shadow: 0 0 0 2px rgba(64,89,165,0.1);
+        }
+
+        .request-form button {
+            margin-top: 18px;
+            padding: 12px 22px;
+            background: #263b80;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .request-form button:hover {
+            background: #192b65;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 12px;
+            text-align: center;
+            color: #777;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .empty h3 {
+            color: #263b80;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #263b80;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 16px 5%;
+            }
+
+            nav {
+                gap: 14px;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .teacher-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Skill Swap</h2>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/skills">My Skills</a>
+        <a href="/requests">Exchange Requests</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h1>Discover Students</h1>
+
+        <p class="intro">
+            Find students who can teach the skills you want to learn.
+            Connect with fellow students and exchange knowledge
+            without using money.
+        </p>
+    </div>
+
+    <div th:if="${param.requestSent}" class="success">
+        ✓ Your exchange request has been sent successfully!
+    </div>
+
+    <div th:if="${#lists.isEmpty(teachers)}" class="empty">
+
+        <h3>No matching teachers found.</h3>
+
+        <p>
+            Add skills under "I want to learn" in My Skills,
+            or check back when more students join the community.
+        </p>
+
+        <a href="/skills" class="back-link">Manage My Skills →</a>
+
+    </div>
+
+    <div th:each="teacher : ${teachers}" class="teacher-card">
+
+        <h3 th:text="${teacher.name}">Student Name</h3>
+
+        <div class="details">
+
+            <div class="detail-item">
+                <strong>Can Teach</strong>
+                <span class="tag" th:text="${teacher.skill_name}">Java</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>College</strong>
+                <span th:text="${teacher.college_name}">College Name</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Department</strong>
+                <span th:text="${teacher.department}">CSE</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Study Year</strong>
+                <span th:text="${teacher.study_year}">2</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Proficiency</strong>
+                <span class="tag" th:text="${teacher.proficiency}">ADVANCED</span>
+            </div>
+
+        </div>
+
+        <form class="request-form"
+              th:action="@{/exchange/send}"
+              method="post">
+
+            <h4>Send a Learning Request</h4>
+
+            <input type="hidden"
+                   name="teacherId"
+                   th:value="${teacher.student_id}">
+
+            <input type="hidden"
+                   name="skillId"
+                   th:value="${teacher.skill_id}">
+
+            <label>Your Message</label>
+
+            <textarea name="message"
+                      maxlength="1000"
+                      placeholder="Hi! I would like to learn this skill. Can we arrange a learning session?"
+                      required></textarea>
+
+            <label>Proposed Credits</label>
+
+            <input type="number"
+                   name="agreedCredits"
+                   value="10"
+                   min="1"
+                   required>
+
+            <button type="submit">Send Exchange Request →</button>
+
+        </form>
+
+    </div>
+
+    <a href="/dashboard" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<footer>
+    Skill Swap — Share Knowledge. Learn Together.
+</footer>
+
+</body>
+</html>
