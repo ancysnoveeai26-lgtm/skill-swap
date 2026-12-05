@@ -44,6 +44,7 @@ public class StudentController {
             @RequestParam String name,
             @RequestParam String email,
             @RequestParam String password,
+            @RequestParam String confirmPassword,
             @RequestParam String mobileNumber,
             @RequestParam int collegeId,
             @RequestParam String department,
@@ -62,8 +63,17 @@ public class StudentController {
             return showRegistration(model);
         }
 
+        // Validate password length
         if (password.length() < 8) {
-            model.addAttribute("error", "Password must contain at least 8 characters.");
+            model.addAttribute("error",
+                    "Password must contain at least 8 characters.");
+            return showRegistration(model);
+        }
+
+        // Validate password confirmation on the server
+        if (!password.equals(confirmPassword)) {
+            model.addAttribute("error",
+                    "Passwords do not match. Please try again.");
             return showRegistration(model);
         }
 

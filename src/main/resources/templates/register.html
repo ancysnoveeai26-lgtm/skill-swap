@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -51,9 +51,37 @@
             padding: 12px;
             border: 1px solid #ccc;
             border-radius: 6px;
+            font-size: 15px;
         }
 
-        button {
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 48px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: auto;
+            margin: 0;
+            padding: 4px;
+            background: transparent;
+            color: #555;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .toggle-password:hover {
+            background: transparent;
+        }
+
+        button.create-account {
             width: 100%;
             margin-top: 25px;
             padding: 14px;
@@ -65,11 +93,22 @@
             font-size: 16px;
         }
 
+        button.create-account:hover {
+            background: #5144b5;
+        }
+
         .error {
             color: #c62828;
             background: #ffebee;
             padding: 12px;
             border-radius: 6px;
+        }
+
+        .password-error {
+            color: #c62828;
+            font-size: 13px;
+            margin-top: 7px;
+            display: none;
         }
 
         .back {
@@ -92,13 +131,14 @@
 
     <p class="error" th:if="${error}" th:text="${error}"></p>
 
-    <form action="/register" method="post">
+    <form action="/register" method="post" id="registerForm">
 
         <label>Full Name</label>
         <input type="text" name="name" required maxlength="100">
 
         <label>Email Address</label>
-        <input type="email" name="email" required maxlength="150">
+        <input type="email" name="email"
+               required maxlength="150">
 
         <label>Mobile Number</label>
         <input
@@ -116,8 +156,52 @@
         </small>
 
         <label>Password</label>
-        <input type="password" name="password"
-               required minlength="8">
+
+        <div class="password-wrapper">
+            <input
+                type="password"
+                name="password"
+                id="password"
+                placeholder="Create a password"
+                required
+                minlength="8"
+                autocomplete="new-password">
+
+            <button
+                type="button"
+                class="toggle-password"
+                onclick="togglePassword('password', 'togglePassword1')"
+                id="togglePassword1"
+                aria-label="Show password">
+                👁
+            </button>
+        </div>
+
+        <label>Confirm Password</label>
+
+        <div class="password-wrapper">
+            <input
+                type="password"
+                name="confirmPassword"
+                id="confirmPassword"
+                placeholder="Re-enter your password"
+                required
+                minlength="8"
+                autocomplete="new-password">
+
+            <button
+                type="button"
+                class="toggle-password"
+                onclick="togglePassword('confirmPassword', 'togglePassword2')"
+                id="togglePassword2"
+                aria-label="Show confirm password">
+                👁
+            </button>
+        </div>
+
+        <div class="password-error" id="passwordError">
+            Passwords do not match. Please try again.
+        </div>
 
         <label>College</label>
         <select name="collegeId" required>
@@ -143,13 +227,70 @@
             <option value="4">4th Year</option>
         </select>
 
-        <button type="submit">Create Account</button>
+        <button type="submit" class="create-account">
+            Create Account
+        </button>
 
     </form>
 
     <a href="/" class="back">Back to Home</a>
 
 </div>
+
+<script>
+
+    function togglePassword(inputId, buttonId) {
+
+        const password = document.getElementById(inputId);
+        const button = document.getElementById(buttonId);
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "🙈";
+            button.setAttribute("aria-label", "Hide password");
+        } else {
+            password.type = "password";
+            button.textContent = "👁";
+            button.setAttribute("aria-label", "Show password");
+        }
+    }
+
+    const registerForm = document.getElementById("registerForm");
+
+    registerForm.addEventListener("submit", function(event) {
+
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        const passwordError =
+            document.getElementById("passwordError");
+
+        if (password !== confirmPassword) {
+
+            event.preventDefault();
+
+            passwordError.style.display = "block";
+
+            document.getElementById("confirmPassword").focus();
+
+        } else {
+
+            passwordError.style.display = "none";
+
+        }
+
+    });
+
+    document.getElementById("confirmPassword")
+        .addEventListener("input", function() {
+
+            document.getElementById("passwordError")
+                .style.display = "none";
+
+        });
+
+</script>
 
 </body>
 </html>
