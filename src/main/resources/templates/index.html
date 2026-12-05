@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,6 +39,10 @@
             margin-left: 25px;
         }
 
+        nav a:hover {
+            color: #6558d3;
+        }
+
         .hero {
             text-align: center;
             padding: 110px 20px;
@@ -68,6 +72,10 @@
             padding: 14px 28px;
             border-radius: 8px;
             text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #5044b5;
         }
 
         .features {
@@ -104,6 +112,21 @@
             padding: 25px;
             color: #777;
         }
+
+        @media(max-width: 650px) {
+            nav {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
     </style>
 </head>
 
@@ -113,10 +136,10 @@
         <div class="logo">Skill Swap</div>
 
         <div>
-            <a href="/">Home</a>
-            <a href="#">Explore Skills</a>
-            <a href="#">Login</a>
-            <a href="/register">Register</a>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/discover}">Explore Skills</a>
+            <a th:href="@{/login}">Login</a>
+            <a th:href="@{/register}">Register</a>
         </div>
     </nav>
 
@@ -129,7 +152,7 @@
             learn something new without spending money.
         </p>
 
-        <a href="#" class="btn">Get Started</a>
+        <a th:href="@{/register}" class="btn">Get Started</a>
     </section>
 
     <section class="features">
